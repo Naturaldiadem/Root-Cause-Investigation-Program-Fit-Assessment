@@ -767,3 +767,237 @@ button:disabled {
     #begin-btn,
     #submit-btn { width: 100%; }
 }
+
+
+/* ==========================================
+   FULL-PAGE RESPONSIVE LAYOUT
+   NATURAL DIADEM
+========================================== */
+
+html {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px 32px 40px;
+    background: var(--cream);
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* COMPACT HERO */
+
+.hero {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 24px;
+}
+
+.logo {
+    width: 110px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 12px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    margin-top: 5px;
+    font-size: 30px;
+}
+
+.hero-text {
+    max-width: 850px;
+    margin: 14px auto 0;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* FULL-WIDTH CARDS */
+
+.card {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto 30px;
+    padding: 40px 48px;
+}
+
+.plum-card {
+    padding-top: 48px;
+}
+
+.card h2 {
+    font-size: 32px;
+}
+
+/* CONTACT INFORMATION */
+
+.contact-information {
+    width: 100%;
+    padding: 28px;
+}
+
+#kajabi-contact-form {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* ASSESSMENT */
+
+#assessment {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.progress-wrapper {
+    margin-bottom: 24px;
+}
+
+#question-container {
+    width: 100%;
+    padding: 36px 42px;
+    margin-bottom: 20px;
+}
+
+.question-title {
+    font-size: 28px;
+}
+
+.option {
+    min-height: 56px;
+    padding: 14px 20px;
+}
+
+.navigation {
+    margin-top: 24px;
+}
+
+/* RESULTS PAGE */
+
+#results-content {
+    width: 100%;
+    padding: 0;
+}
+
+#results-content .result-title {
+    font-size: 34px;
+}
+
+#results-content .result-message {
+    max-width: 1000px;
+    margin: 0 auto 24px;
+}
+
+.result-details,
+.result-next-step,
+.result-disclaimer {
+    width: 100%;
+    max-width: 1000px;
+}
+
+.result-details {
+    padding: 26px 32px;
+}
+
+.result-next-step {
+    padding: 30px 32px;
+}
+
+.result-button {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 20px 16px 30px;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    .logo {
+        width: 85px;
+        margin-bottom: 10px;
+    }
+
+    .hero {
+        margin-bottom: 20px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero h1 span {
+        font-size: 24px;
+    }
+
+    .hero-text {
+        font-size: 15px;
+        margin-top: 12px;
+    }
+
+    .card {
+        padding: 26px 20px;
+        border-radius: 18px;
+    }
+
+    .plum-card {
+        padding-top: 48px;
+    }
+
+    .card h2 {
+        font-size: 26px;
+    }
+
+    .contact-information {
+        padding: 20px 16px;
+    }
+
+    #question-container {
+        padding: 24px 18px;
+    }
+
+    .question-title {
+        font-size: 24px;
+    }
+
+    #results-content .result-title {
+        font-size: 27px;
+    }
+
+    #results-content .result-message {
+        font-size: 16px;
+    }
+
+    .result-details,
+    .result-next-step {
+        padding: 22px 18px;
+    }
+
+    .result-button {
+        width: 100%;
+        padding: 15px 18px;
+    }
+}
