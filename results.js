@@ -34,7 +34,7 @@ const assessmentResults = {
             "Reserve your $150 Hair Clarity Consultation with J'Nique Smith, RN, Certified Trichologist. We will review your assessment, discuss your individual circumstances, explore available investigation resources, and determine whether the Root Cause Investigation Program is the right next step for you.",
         buttonText: "Book Your $150 Hair Clarity Consultation",
         buttonUrl: URL_HAIR_CLARITY_CONSULT,
-        secondaryText: "Not ready for 1:1 yet? Explore Beyond The Symptoms ($77/mo) →",
+        secondaryText: "Not ready for 1:1 yet? Explore Beyond The Symptoms Membership →",
         secondaryUrl: URL_BEYOND_THE_SYMPTOMS
     },
 
@@ -46,13 +46,13 @@ const assessmentResults = {
             "Congratulations on this season! Because functional lab testing and targeted detoxification protocols in The Crown of Your Dreams are reserved for women who are not currently pregnant or breastfeeding, our educational membership is your safest, most supportive place to start.",
         details: [
             "Learn gentle, pregnancy- and breastfeeding-friendly scalp and lifestyle foundations.",
-            "Join weekly live classes (Wednesdays at 12:00 PM AST) and access the full replay library.",
+            "Join weekly live classes and access the full replay library.",
             "Build healthy daily tracking habits now so you are ready if you choose to pursue 1:1 lab testing post-delivery or post-breastfeeding."
         ],
         nextStepTitle: "Your Recommended Next Step",
         nextStepText:
-            "Join Beyond The Symptoms at our founding member rate ($77/month) for ongoing education, community support, and root-cause clarity.",
-        buttonText: "Join Beyond The Symptoms ($77/mo)",
+            "Join Beyond The Symptoms Membership for ongoing education, community support, and root-cause clarity.",
+        buttonText: "Join Beyond The Symptoms Membership",
         buttonUrl: URL_BEYOND_THE_SYMPTOMS,
         secondaryText: "Or start by reading A Letter From Your Scalp (Free) →",
         secondaryUrl: URL_SCALP_LETTER
@@ -94,7 +94,7 @@ const assessmentResults = {
             "Read A Letter From Your Scalp—a free educational letter explaining why hair and scalp changes are often clues to a larger conversation inside the body.",
         buttonText: "Read A Letter From Your Scalp",
         buttonUrl: URL_SCALP_LETTER,
-        secondaryText: "Ready for weekly classes & community? Explore Beyond The Symptoms ($77/mo) →",
+        secondaryText: "Ready for weekly classes & community? Explore Beyond The Symptoms →",
         secondaryUrl: URL_BEYOND_THE_SYMPTOMS
     },
 
