@@ -6,8 +6,8 @@
 "use strict";
 
 /* UPDATE THESE URLS WHEN YOUR KAJABI PAGES ARE PUBLISHED */
-const URL_HAIR_CLARITY_CONSULT = "https://jnique-smith.mykajabi.com/hair-clarity-consultation";
-const URL_BEYOND_THE_SYMPTOMS = "https://jnique-smith.mykajabi.com/beyond-the-symptoms";
+const URL_HAIR_CLARITY_CONSULT = "https://jnique-smith.mykajabi.com/offers/zzyi3xKX";
+const URL_BEYOND_THE_SYMPTOMS = "https://jnique-smith.mykajabi.com/bts-membership-beta";
 const URL_SCALP_LETTER = "https://jnique-smith.mykajabi.com/scalp-letter-opt-in";
 
 const CONFIRMED_SHIPPING_COUNTRIES = [
