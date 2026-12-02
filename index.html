@@ -273,6 +273,60 @@
     <script src="review.js?v=5"></script>
     <script src="results.js?v=6"></script>
 
+
+
+
+<!-- AUTOMATIC ASSESSMENT HEIGHT -->
+<script>
+(function () {
+    const KAJABI_ORIGIN =
+        "https://jnique-smith.mykajabi.com";
+
+    const container =
+        document.querySelector(".container");
+
+    if (!container) return;
+
+    function sendHeight() {
+        const bottom =
+            container.getBoundingClientRect().bottom +
+            window.scrollY;
+
+        const padding =
+            parseFloat(
+                getComputedStyle(document.body).paddingBottom
+            ) || 0;
+
+        const height =
+            Math.ceil(bottom + padding + 10);
+
+        window.parent.postMessage(
+            {
+                type: "ND_FRAME_HEIGHT",
+                height: height
+            },
+            KAJABI_ORIGIN
+        );
+    }
+
+    const observer =
+        new ResizeObserver(sendHeight);
+
+    observer.observe(container);
+
+    window.addEventListener("load", sendHeight);
+    window.addEventListener("resize", sendHeight);
+
+    if (document.fonts) {
+        document.fonts.ready.then(sendHeight);
+    }
+
+    sendHeight();
+})();
+</script>
+
+
+    
 </body>
 
 </html>
