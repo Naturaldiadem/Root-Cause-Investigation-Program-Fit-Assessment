@@ -51,12 +51,12 @@ const assessmentResults = {
             "You are ready for a personalized root-cause investigation into your hair and scalp concerns.",
             "You are prepared to invest at the 1:1 program level ($4,500–$8,000, including investigation resources).",
             "We will confirm EquiLife & XTC courier delivery and any international shipping adjustments for your location before finalizing enrollment.",
-            "Your $75 Hair Clarity Consultation is 100% credited toward your enrollment within 14 days."
+            "Your $150 Hair Clarity Consultation is 100% credited toward your enrollment within 14 days."
         ],
         nextStepTitle: "Your Recommended Next Step",
         nextStepText:
-            "Book your 30-minute Hair Clarity Consultation ($75) so we can review your Hair Signal Pattern, map your baseline labs, and confirm shipping logistics for your postal code.",
-        buttonText: "Book Your $75 Hair Clarity Consultation",
+            "Book your 30-minute Hair Clarity Consultation ($150) so we can review your Hair Signal Pattern, map your baseline labs, and confirm shipping logistics for your postal code.",
+        buttonText: "Book Your $150 Hair Clarity Consultation",
         buttonUrl: URL_HAIR_CLARITY_CONSULT,
         secondaryText: "Prefer a virtual-only option anywhere in the world? Join Beyond The Symptoms →",
         secondaryUrl: URL_BEYOND_THE_SYMPTOMS
@@ -90,13 +90,13 @@ const assessmentResults = {
             "You want real, root-cause answers for your hair and scalp—without jumping into a $4,500–$8,000 private 1:1 investigation right now. Our monthly membership gives you direct clinical education and structure at an accessible monthly rate.",
         details: [
             "Understand how nutrition, stress, gut health, hormones, and daily habits connect to your scalp.",
-            "Attend live weekly classes with J'Nique Smith, RN, Certified Trichologist (Wednesdays at 12:00 PM AST) plus on-demand replays.",
+            "Attend live weekly classes with J'Nique Smith, RN, Certified Trichologist.",
             "Start implementing foundational root-cause shifts immediately—and upgrade to 1:1 investigation anytime you feel ready."
         ],
         nextStepTitle: "Your Recommended Next Step",
         nextStepText:
-            "Join Beyond The Symptoms at our founding member rate ($77/month) to start uncovering what your scalp is telling you.",
-        buttonText: "Join Beyond The Symptoms ($77/mo)",
+            "Join Beyond The Symptoms to start uncovering what your scalp is telling you.",
+        buttonText: "Join Beyond The Symptoms",
         buttonUrl: URL_BEYOND_THE_SYMPTOMS,
         secondaryText: "Prefer to read first? Get A Letter From Your Scalp (Free) →",
         secondaryUrl: URL_SCALP_LETTER
@@ -237,7 +237,7 @@ function calculateAssessmentResult() {
     }
 
     if (
-        answer12NextStep === "I'm ready to book my $75 Hair Clarity Consultation (100% credited toward enrollment)." &&
+        answer12NextStep === "I'm ready to book my $150 Hair Clarity Consultation (100% credited toward enrollment)." &&
         answer11Investment === "Yes, I am prepared to invest at this level if it is the right fit."
     ) {
         return isConfirmedShipping ? assessmentResults.ready : assessmentResults.internationalCheck;
