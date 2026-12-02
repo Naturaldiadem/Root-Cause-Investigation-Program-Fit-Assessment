@@ -177,7 +177,7 @@ const questions = [
         title: "Which statement best describes you today?",
         type: "radio",
         options: [
-            "I'm ready to book my $75 Hair Clarity Consultation (100% credited toward enrollment).",
+            "I'm ready to book my $150 Hair Clarity Consultation (100% credited toward enrollment).",
             "I'm interested, but I'd like to learn more first.",
             "I'm looking for immediate medical treatment or emergency care."
         ]
