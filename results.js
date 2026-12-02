@@ -1,3 +1,4 @@
+
 /* ==========================================
    NATURAL DIADEM
    PROGRAM FIT ASSESSMENT — RESULTS.JS
@@ -5,18 +6,14 @@
 
 "use strict";
 
-/* UPDATE THESE URLS WHEN YOUR KAJABI PAGES ARE PUBLISHED */
+/* KAJABI DESTINATION URLS */
 const URL_HAIR_CLARITY_CONSULT = "https://jnique-smith.mykajabi.com/offers/zzyi3xKX";
 const URL_BEYOND_THE_SYMPTOMS = "https://jnique-smith.mykajabi.com/bts-membership-beta";
 const URL_SCALP_LETTER = "https://jnique-smith.mykajabi.com/scalp-letter-opt-in";
 
-const CONFIRMED_SHIPPING_COUNTRIES = [
-    "United States",
-    "U.S. Virgin Islands",
-    "Puerto Rico",
-    "Canada",
-    "United Kingdom"
-];
+/* ==========================================
+   ASSESSMENT RESULTS
+========================================== */
 
 const assessmentResults = {
 
@@ -25,40 +22,19 @@ const assessmentResults = {
         eyebrow: "Your Personalized Recommendation",
         title: "You Qualify for a 1:1 Hair Clarity Consultation",
         message:
-            "Based on your responses and location, The Crown of Your Dreams: Root Cause Investigation Program appears to be a strong fit for your goals.",
+            "Based on your responses, The Crown of Your Dreams: Root Cause Investigation Program appears to align with your goals and your readiness to investigate what may be contributing to your hair and scalp concerns.",
         details: [
             "You are ready to look beyond surface products and investigate internal and lifestyle contributors.",
             "You are open to meaningful, guided changes to support long-term hair and scalp health.",
-            "Your location is within our standard lab and product shipping regions.",
-            "Your $75 Hair Clarity Consultation is non-refundable and 100% credited toward your program enrollment within 14 days."
+            "Qualifying for a consultation does not guarantee program enrollment. Final program suitability and resource availability will be reviewed individually.",
+            "Your $150 Hair Clarity Consultation is non-refundable and 100% credited toward your program enrollment within 14 days."
         ],
         nextStepTitle: "Your Recommended Next Step",
         nextStepText:
-            "Reserve your 30-minute Hair Clarity Consultation ($75) with J'Nique Smith, RN, Certified Trichologist. We will review your assessment, pinpoint your starting Hair Signal Pattern, map your baseline labs, and confirm whether the 6-month ($4,500) or 12-month ($8,000) investigation is right for you.",
-        buttonText: "Book Your $75 Hair Clarity Consultation",
-        buttonUrl: URL_HAIR_CLARITY_CONSULT,
-        secondaryText: "Not ready for 1:1 yet? Explore Beyond The Symptoms ($77/mo) →",
-        secondaryUrl: URL_BEYOND_THE_SYMPTOMS
-    },
-
-    internationalCheck: {
-        key: "international-check",
-        eyebrow: "Your Personalized Recommendation",
-        title: "You Qualify — Let's Confirm Courier Shipping on Your Consult",
-        message:
-            "Your responses show strong readiness for The Crown of Your Dreams: Root Cause Investigation Program. Because you are located outside the US, Canada, and the UK, we will verify lab and product courier delivery to your exact address during your consultation before you enroll.",
-        details: [
-            "You are ready for a personalized root-cause investigation into your hair and scalp concerns.",
-            "You are prepared to invest at the 1:1 program level ($4,500–$8,000, including investigation resources).",
-            "We will confirm EquiLife & XTC courier delivery and any international shipping adjustments for your location before finalizing enrollment.",
-            "Your $150 Hair Clarity Consultation is 100% credited toward your enrollment within 14 days."
-        ],
-        nextStepTitle: "Your Recommended Next Step",
-        nextStepText:
-            "Book your 30-minute Hair Clarity Consultation ($150) so we can review your Hair Signal Pattern, map your baseline labs, and confirm shipping logistics for your postal code.",
+            "Reserve your $150 Hair Clarity Consultation with J'Nique Smith, RN, Certified Trichologist. We will review your assessment, discuss your individual circumstances, explore available investigation resources, and determine whether the Root Cause Investigation Program is the right next step for you.",
         buttonText: "Book Your $150 Hair Clarity Consultation",
         buttonUrl: URL_HAIR_CLARITY_CONSULT,
-        secondaryText: "Prefer a virtual-only option anywhere in the world? Join Beyond The Symptoms →",
+        secondaryText: "Not ready for 1:1 yet? Explore Beyond The Symptoms ($77/mo) →",
         secondaryUrl: URL_BEYOND_THE_SYMPTOMS
     },
 
@@ -142,7 +118,11 @@ const assessmentResults = {
     }
 };
 
-/* CALCULATE RESULT */
+/* ==========================================
+   CALCULATE RESULT
+   Location is not a qualification factor.
+========================================== */
+
 function calculateAssessmentResult() {
     let fitScore = 0;
     let readinessScore = 0;
@@ -160,11 +140,12 @@ function calculateAssessmentResult() {
     const answer11Investment = getAnswer(11) || "";
     const answer12NextStep = getAnswer(12) || "";
 
-    const country = (assessmentState.contact && assessmentState.contact.country) || "";
-    const isConfirmedShipping = CONFIRMED_SHIPPING_COUNTRIES.includes(country);
-
     /* IMMEDIATE SAFETY & ROUTING GATES */
-    if (answer12NextStep === "I'm looking for immediate medical treatment or emergency care.") {
+
+    if (
+        answer12NextStep ===
+        "I'm looking for immediate medical treatment or emergency care."
+    ) {
         return assessmentResults.medicalCare;
     }
 
@@ -172,105 +153,193 @@ function calculateAssessmentResult() {
         return assessmentResults.pregnantHold;
     }
 
-    if (answer12NextStep === "I'm interested, but I'd like to learn more first.") {
+    if (
+        answer12NextStep ===
+        "I'm interested, but I'd like to learn more first."
+    ) {
         return assessmentResults.learnMore;
     }
 
-    if (answer11Investment === "Not right now — I would prefer a lower-cost starting option.") {
+    if (
+        answer11Investment ===
+        "Not right now — I would prefer a lower-cost starting option."
+    ) {
         return assessmentResults.membershipFit;
     }
 
     /* SCORING */
-    if (Array.isArray(answer1) && answer1.length > 0 && !answer1.includes("None of the above")) {
+
+    if (
+        Array.isArray(answer1) &&
+        answer1.length > 0 &&
+        !answer1.includes("None of the above")
+    ) {
         fitScore += 1;
     }
 
-    if (answer2 === "6–12 months" || answer2 === "More than 1 year") {
+    if (
+        answer2 === "6–12 months" ||
+        answer2 === "More than 1 year"
+    ) {
         fitScore += 2;
     } else if (answer2 === "3–6 months") {
         fitScore += 1;
     }
 
-    if (Array.isArray(answer3) && !answer3.includes("I haven't tried anything yet")) {
+    if (
+        Array.isArray(answer3) &&
+        !answer3.includes("I haven't tried anything yet")
+    ) {
         fitScore += answer3.length >= 2 ? 2 : 1;
     }
 
-    if (answer4 && answer4 !== "I haven't tried any approaches yet.") {
+    if (
+        answer4 &&
+        answer4 !== "I haven't tried any approaches yet."
+    ) {
         fitScore += 2;
     }
 
-    if (Array.isArray(answer5) && answer5.length > 0 && !answer5.includes("None of these")) {
+    if (
+        Array.isArray(answer5) &&
+        answer5.length > 0 &&
+        !answer5.includes("None of these")
+    ) {
         fitScore += 2;
     }
 
-    if (answer6 === "I'm convinced my body is connected to what's happening with my hair or scalp.") {
+    if (
+        answer6 ===
+        "I'm convinced my body is connected to what's happening with my hair or scalp."
+    ) {
         fitScore += 3;
         readinessScore += 2;
-    } else if (answer6 === "I've started wondering if something inside my body could be contributing to my hair or scalp concerns.") {
+
+    } else if (
+        answer6 ===
+        "I've started wondering if something inside my body could be contributing to my hair or scalp concerns."
+    ) {
         fitScore += 2;
         readinessScore += 1;
-    } else if (answer6 === "I believe my hair or scalp problem is only about my hair or scalp.") {
+
+    } else if (
+        answer6 ===
+        "I believe my hair or scalp problem is only about my hair or scalp."
+    ) {
         quickFixScore += 2;
     }
 
     if (Array.isArray(answer7)) {
-        if (answer7.includes("I want to understand why this is happening.")) fitScore += 2;
-        if (answer7.includes("I want a personalized investigation into my hair and scalp concerns.")) {
+
+        if (
+            answer7.includes(
+                "I want to understand why this is happening."
+            )
+        ) {
+            fitScore += 2;
+        }
+
+        if (
+            answer7.includes(
+                "I want a personalized investigation into my hair and scalp concerns."
+            )
+        ) {
             fitScore += 3;
             readinessScore += 2;
         }
-        if (answer7.includes("I want long-term improvement in my hair and scalp health.")) {
+
+        if (
+            answer7.includes(
+                "I want long-term improvement in my hair and scalp health."
+            )
+        ) {
             fitScore += 2;
             readinessScore += 1;
         }
-        if (answer7.includes("I'm mainly looking for a product recommendation.")) quickFixScore += 3;
-    }
 
-    if (answer8 === "I'm committed to making meaningful changes if necessary.") {
-        readinessScore += 4;
-        fitScore += 3;
-    } else if (answer8 === "I'm open to small changes.") {
-        readinessScore += 2;
-        fitScore += 1;
-    } else if (answer8 === "I'm only looking for a quick fix.") {
-        quickFixScore += 5;
+        if (
+            answer7.includes(
+                "I'm mainly looking for a product recommendation."
+            )
+        ) {
+            quickFixScore += 3;
+        }
     }
 
     if (
-        answer12NextStep === "I'm ready to book my $150 Hair Clarity Consultation (100% credited toward enrollment)." &&
-        answer11Investment === "Yes, I am prepared to invest at this level if it is the right fit."
+        answer8 ===
+        "I'm committed to making meaningful changes if necessary."
     ) {
-        return isConfirmedShipping ? assessmentResults.ready : assessmentResults.internationalCheck;
+        readinessScore += 4;
+        fitScore += 3;
+
+    } else if (
+        answer8 === "I'm open to small changes."
+    ) {
+        readinessScore += 2;
+        fitScore += 1;
+
+    } else if (
+        answer8 === "I'm only looking for a quick fix."
+    ) {
+        quickFixScore += 5;
     }
+
+    /* CONSULTATION READINESS */
+
+    if (
+        answer12NextStep ===
+        "I'm ready to book my $150 Hair Clarity Consultation (100% credited toward enrollment)." &&
+        answer11Investment ===
+        "Yes, I am prepared to invest at this level if it is the right fit."
+    ) {
+        return assessmentResults.ready;
+    }
+
+    /* EDUCATION RECOMMENDATION */
 
     if (quickFixScore >= 5 || fitScore < 6) {
         return assessmentResults.learnMore;
     }
 
+    /* QUALIFIED FOR CONSULTATION */
+
     if (fitScore >= 12 && readinessScore >= 7) {
-        return isConfirmedShipping ? assessmentResults.ready : assessmentResults.internationalCheck;
+        return assessmentResults.ready;
     }
+
+    /* MEMBERSHIP RECOMMENDATION */
 
     return assessmentResults.membershipFit;
 }
 
-/* RENDER RESULTS */
+/* ==========================================
+   RENDER RESULTS
+========================================== */
+
 function renderResults(result) {
+
     resultsContent.innerHTML = "";
+
     if (!result) return;
 
     const resultWrapper = document.createElement("div");
-    resultWrapper.className = "result-wrapper result-" + result.key;
+
+    resultWrapper.className =
+        "result-wrapper result-" + result.key;
 
     const eyebrow = document.createElement("p");
+
     eyebrow.className = "result-eyebrow";
     eyebrow.textContent = result.eyebrow;
 
     const title = document.createElement("h2");
+
     title.className = "result-title";
     title.textContent = result.title;
 
     const message = document.createElement("p");
+
     message.className = "result-message";
     message.textContent = result.message;
 
@@ -278,83 +347,158 @@ function renderResults(result) {
     resultWrapper.appendChild(title);
     resultWrapper.appendChild(message);
 
-    if (Array.isArray(result.details) && result.details.length > 0) {
-        const detailsBox = document.createElement("div");
+    if (
+        Array.isArray(result.details) &&
+        result.details.length > 0
+    ) {
+
+        const detailsBox =
+            document.createElement("div");
+
         detailsBox.className = "result-details";
 
-        const detailsList = document.createElement("ul");
+        const detailsList =
+            document.createElement("ul");
+
         result.details.forEach(function (detail) {
-            const detailItem = document.createElement("li");
+
+            const detailItem =
+                document.createElement("li");
+
             detailItem.textContent = detail;
+
             detailsList.appendChild(detailItem);
+
         });
 
         detailsBox.appendChild(detailsList);
         resultWrapper.appendChild(detailsBox);
     }
 
-    const nextStepBox = document.createElement("div");
+    const nextStepBox =
+        document.createElement("div");
+
     nextStepBox.className = "result-next-step";
 
-    const nextStepTitle = document.createElement("h3");
-    nextStepTitle.textContent = result.nextStepTitle;
+    const nextStepTitle =
+        document.createElement("h3");
 
-    const nextStepText = document.createElement("p");
-    nextStepText.textContent = result.nextStepText;
+    nextStepTitle.textContent =
+        result.nextStepTitle;
+
+    const nextStepText =
+        document.createElement("p");
+
+    nextStepText.textContent =
+        result.nextStepText;
 
     nextStepBox.appendChild(nextStepTitle);
     nextStepBox.appendChild(nextStepText);
 
     if (result.buttonText && result.buttonUrl) {
-        const resultButton = document.createElement("a");
+
+        const resultButton =
+            document.createElement("a");
+
         resultButton.className = "result-button";
         resultButton.href = result.buttonUrl;
         resultButton.textContent = result.buttonText;
+
         nextStepBox.appendChild(resultButton);
     }
 
-    if (result.secondaryText && result.secondaryUrl) {
-        const br = document.createElement("br");
-        const secondaryLink = document.createElement("a");
-        secondaryLink.className = "secondary-cta-link";
-        secondaryLink.href = result.secondaryUrl;
-        secondaryLink.textContent = result.secondaryText;
+    if (
+        result.secondaryText &&
+        result.secondaryUrl
+    ) {
+
+        const br =
+            document.createElement("br");
+
+        const secondaryLink =
+            document.createElement("a");
+
+        secondaryLink.className =
+            "secondary-cta-link";
+
+        secondaryLink.href =
+            result.secondaryUrl;
+
+        secondaryLink.textContent =
+            result.secondaryText;
+
         nextStepBox.appendChild(br);
         nextStepBox.appendChild(secondaryLink);
     }
 
     resultWrapper.appendChild(nextStepBox);
 
-    const disclaimer = document.createElement("div");
-    disclaimer.className = "result-disclaimer";
+    /* EDUCATIONAL DISCLAIMER */
 
-    const disclaimerText = document.createElement("p");
+    const disclaimer =
+        document.createElement("div");
+
+    disclaimer.className =
+        "result-disclaimer";
+
+    const disclaimerText =
+        document.createElement("p");
+
     disclaimerText.textContent =
         "This assessment provides an educational recommendation only. It does not diagnose, treat, cure, or prevent any medical condition and does not replace medical advice.";
 
     disclaimer.appendChild(disclaimerText);
+
     resultWrapper.appendChild(disclaimer);
 
-    const restartButton = document.createElement("button");
+    /* RETAKE ASSESSMENT BUTTON */
+
+    const restartButton =
+        document.createElement("button");
+
     restartButton.type = "button";
-    restartButton.className = "secondary restart-btn";
-    restartButton.textContent = "Retake Assessment";
-    restartButton.addEventListener("click", restartAssessment);
+
+    restartButton.className =
+        "secondary restart-btn";
+
+    restartButton.textContent =
+        "Retake Assessment";
+
+    restartButton.addEventListener(
+        "click",
+        restartAssessment
+    );
 
     resultWrapper.appendChild(restartButton);
+
     resultsContent.appendChild(resultWrapper);
 
     submitButton.disabled = false;
-    submitButton.textContent = "Submit Assessment";
+
+    submitButton.textContent =
+        "Submit Assessment";
 }
 
+/* ==========================================
+   RESTART ASSESSMENT
+========================================== */
+
 function restartAssessment() {
+
     assessmentState.currentQuestionIndex = 0;
+
     assessmentState.answers = {};
+
     assessmentState.submitted = false;
+
     reviewContainer.innerHTML = "";
+
     resultsContent.innerHTML = "";
+
     submitButton.disabled = false;
-    submitButton.textContent = "Submit Assessment";
+
+    submitButton.textContent =
+        "Submit Assessment";
+
     showWelcomeScreen();
 }
